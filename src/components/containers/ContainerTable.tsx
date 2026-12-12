@@ -117,7 +117,7 @@ export default function ContainerTable() {
       {selectedIds.length > 0 && (
         <BulkActions selectedIds={selectedIds} onAction={handleAction} onClear={clearSelection} />
       )}
-      <div className="bg-surface-raised border border-border rounded-lg overflow-hidden">
+      <div className="bg-surface-raised border border-border rounded-lg overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-surface-overlay text-text-secondary text-xs uppercase tracking-wide">

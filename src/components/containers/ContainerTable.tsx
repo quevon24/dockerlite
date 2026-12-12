@@ -131,7 +131,7 @@ export default function ContainerTable() {
               <th className="px-3 py-2 text-left font-medium">Status</th>
               <th className="px-3 py-2 text-left font-medium">Ports</th>
               <th className="hidden @4xl:table-cell px-3 py-2 text-left font-medium">ID</th>
-              <th className="px-3 py-2 w-8"></th>
+              <th className="sticky right-0 bg-surface-overlay px-3 py-2 w-8"></th>
             </tr>
           </thead>
           <tbody>

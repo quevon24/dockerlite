@@ -36,7 +36,7 @@ export default function ContainerRow({
 
   return (
     <tr
-      className="border-b border-border hover:bg-surface-overlay/40 cursor-pointer transition-colors"
+      className="group border-b border-border hover:bg-surface-overlay/40 cursor-pointer transition-colors"
       onClick={() => navigate(`/containers/${container.id}`)}
     >
       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
@@ -81,7 +81,12 @@ export default function ContainerRow({
       <td className="hidden @4xl:table-cell px-3 py-2 text-text-muted font-mono text-xs">
         {shortId(container.id)}
       </td>
-      <td className="px-3 py-2 text-right" onClick={(e) => e.stopPropagation()}>
+      {/* Pinned while the table scrolls sideways. Needs an opaque background, so the row's
+          translucent hover tint is reproduced as a solid mix. */}
+      <td
+        className="sticky right-0 px-3 py-2 text-right transition-colors bg-surface-raised group-hover:bg-[color-mix(in_srgb,var(--color-surface-overlay)_40%,var(--color-surface-raised))]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <ContainerActions container={container} onAction={() => onAction()} />
       </td>
     </tr>

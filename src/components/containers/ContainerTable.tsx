@@ -124,7 +124,10 @@ export default function ContainerTable() {
               <th className="px-3 py-2 w-8 text-left"></th>
               <th className="px-3 py-2 text-left font-medium">State</th>
               <th className="px-3 py-2 text-left font-medium">Name</th>
-              <th className="px-3 py-2 text-left font-medium">Image</th>
+              <th className="px-3 py-2 text-left font-medium">
+                {/* The image cells can shrink to nothing, so the header sets the column's floor. */}
+                <div className="min-w-32">Image</div>
+              </th>
               <th className="px-3 py-2 text-left font-medium">Status</th>
               <th className="px-3 py-2 text-left font-medium">Ports</th>
               <th className="px-3 py-2 text-left font-medium">ID</th>

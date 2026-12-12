@@ -78,7 +78,9 @@ export default function ContainerRow({
               </Fragment>
             ))}
       </td>
-      <td className="px-3 py-2 text-text-muted font-mono text-xs">{shortId(container.id)}</td>
+      <td className="hidden @4xl:table-cell px-3 py-2 text-text-muted font-mono text-xs">
+        {shortId(container.id)}
+      </td>
       <td className="px-3 py-2 text-right" onClick={(e) => e.stopPropagation()}>
         <ContainerActions container={container} onAction={() => onAction()} />
       </td>

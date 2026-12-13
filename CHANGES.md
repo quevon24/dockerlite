@@ -10,6 +10,7 @@
 - Truncate long image names with a tooltip, and keep names, statuses and port mappings on one line #55
 - Hide the ID column when the containers table is narrow #55
 - Update dependencies and fix the npm and cargo audit advisories; Tauri goes from 2.11 to 2.13 #56
+- Add a workflow that checks each pull request for a new entry in `CHANGES.md`
 
 ## Current Version
 

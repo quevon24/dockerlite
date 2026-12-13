@@ -31,7 +31,9 @@ export default function ComposeGroup({
     <>
       <tr className="bg-surface-overlay/40 border-b border-border">
         <td colSpan={8} className="px-3 py-2">
-          <div className="flex items-center gap-2 text-sm text-text-primary">
+          {/* Sized to the visible table width (100cqw of the scroll wrapper, minus the cell's
+              padding) and pinned, so "Select all" stays in view while the table scrolls. */}
+          <div className="sticky left-3 w-[calc(100cqw-1.5rem)] flex items-center gap-2 text-sm text-text-primary">
             <button
               type="button"
               className="flex items-center gap-2 flex-1 text-left hover:text-docker-blue transition-colors"

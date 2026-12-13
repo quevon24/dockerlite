@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useNavigate } from "react-router-dom";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { Check } from "lucide-react";
@@ -12,16 +13,12 @@ interface ContainerRowProps {
   onAction: () => void; // table-level refresh; action kind isn't needed here
 }
 
-function formatPorts(ports: PortMapping[]): string {
-  if (ports.length === 0) return "-";
+function formatPorts(ports: PortMapping[]): string[] {
   const mapped = ports
     .filter((p) => p.publicPort !== null)
     .map((p) => `${p.publicPort}:${p.privatePort}/${p.protocol}`);
-  if (mapped.length > 0) return mapped.join(", ");
-  return ports
-    .map((p) => `${p.privatePort}/${p.protocol}`)
-    .slice(0, 3)
-    .join(", ");
+  if (mapped.length > 0) return mapped;
+  return ports.map((p) => `${p.privatePort}/${p.protocol}`).slice(0, 3);
 }
 
 function shortId(id: string): string {
@@ -35,10 +32,11 @@ export default function ContainerRow({
   onAction,
 }: ContainerRowProps) {
   const navigate = useNavigate();
+  const ports = formatPorts(container.ports);
 
   return (
     <tr
-      className="border-b border-border hover:bg-surface-overlay/40 cursor-pointer transition-colors"
+      className="group border-b border-border hover:bg-surface-overlay/40 cursor-pointer transition-colors"
       onClick={() => navigate(`/containers/${container.id}`)}
     >
       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
@@ -56,14 +54,39 @@ export default function ContainerRow({
       <td className="px-3 py-2">
         <StatusBadge state={container.state} />
       </td>
-      <td className="px-3 py-2 font-medium text-text-primary">{container.name}</td>
-      <td className="px-3 py-2 text-text-secondary font-mono text-xs">{container.image}</td>
-      <td className="px-3 py-2 text-text-secondary text-xs">{container.status || "-"}</td>
-      <td className="px-3 py-2 text-text-secondary font-mono text-xs">
-        {formatPorts(container.ports)}
+      <td className="px-3 py-2 font-medium text-text-primary whitespace-nowrap">
+        {container.name}
       </td>
-      <td className="px-3 py-2 text-text-muted font-mono text-xs">{shortId(container.id)}</td>
-      <td className="px-3 py-2 text-right" onClick={(e) => e.stopPropagation()}>
+      {/* w-full + max-w-0: take the leftover width, and truncate rather than widen the table. */}
+      <td
+        className="px-3 py-2 w-full max-w-0 truncate text-text-secondary font-mono text-xs"
+        title={container.image}
+      >
+        {container.image}
+      </td>
+      <td className="px-3 py-2 text-text-secondary text-xs whitespace-nowrap">
+        {container.status || "-"}
+      </td>
+      <td className="px-3 py-2 text-text-secondary font-mono text-xs">
+        {ports.length === 0
+          ? "-"
+          : ports.map((port, i) => (
+              // Wrap between mappings, never inside one.
+              <Fragment key={i}>
+                {i > 0 && ", "}
+                <span className="whitespace-nowrap">{port}</span>
+              </Fragment>
+            ))}
+      </td>
+      <td className="hidden @4xl:table-cell px-3 py-2 text-text-muted font-mono text-xs">
+        {shortId(container.id)}
+      </td>
+      {/* Pinned while the table scrolls sideways. Needs an opaque background, so the row's
+          translucent hover tint is reproduced as a solid mix. */}
+      <td
+        className="sticky right-0 px-3 py-2 text-right transition-colors bg-surface-raised group-hover:bg-[color-mix(in_srgb,var(--color-surface-overlay)_40%,var(--color-surface-raised))]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <ContainerActions container={container} onAction={() => onAction()} />
       </td>
     </tr>
